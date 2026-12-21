@@ -1,12 +1,15 @@
 ﻿namespace ovning_2;
+
 using System;
 
 class Program
 {
     static void Main(string[] args)
     {
+        // Håller programmet igång
         bool isRunning = true;
 
+        // Visar menyn 
         while (isRunning)
         {
             Console.WriteLine("\n=== HUVUDMENY ===");
@@ -20,7 +23,7 @@ class Program
 
             string choice = Console.ReadLine();
 
-
+            // Hanterar menyval
             switch (choice)
             {
                 case "0":
@@ -32,6 +35,7 @@ class Program
                     Console.Write("Ange din ålder: ");
                     int age = int.Parse(Console.ReadLine());
 
+                    // Kontrollerar vilket biljettpris som gäller
                     if (age < 20)
                     {
                         Console.WriteLine("Ungdomspris: 80kr");
@@ -55,11 +59,13 @@ class Program
 
                     int totalCost = 0;
 
+                    // Frågar efter ålder för varje person
                     for (int i = 1; i <= numberOfPeople; i++)
                     {
                         Console.Write("Ange ålder för person " + i + ": ");
                         int personAge = int.Parse(Console.ReadLine());
 
+                        // Lägger till rätt biljettpris
                         if (personAge < 20)
                         {
                             totalCost += 80;
@@ -74,6 +80,7 @@ class Program
                         }
                     }
 
+                    // Visar sammanfattningen
                     Console.WriteLine("\n=== SAMMANFATTNING ===");
                     Console.WriteLine("Antal personer: " + numberOfPeople);
                     Console.WriteLine("Totalkostnad: " + totalCost + " kr");
@@ -83,6 +90,7 @@ class Program
                     Console.Write("Skriv en text: ");
                     string input = Console.ReadLine();
 
+                    // Skriver ut texten 10 gånger
                     for (int i = 1; i <= 10; i++)
                     {
                         Console.Write(i + ". " + input + " ");
@@ -95,8 +103,10 @@ class Program
                     Console.Write("Skriv en mening med minst tre ord: ");
                     string sentence = Console.ReadLine();
 
+                    // Delar upp meningen vid mellanslag
                     var words = sentence.Split(' ');
 
+                    // Hämtar det tredje ordet
                     if (words.Length >= 3)
                     {
                         Console.WriteLine("Det tredje ordet är: " + words[2]);
